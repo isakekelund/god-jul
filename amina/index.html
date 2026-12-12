@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>God jul, Amina!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6efe2;
+    --ink: #2b1d17;
+    --red: #9e2a22;
+    --pine: #1f4d3a;
+    --muted: #8a7a6c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--cream); color: var(--ink); }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 18px 60px; }
+
+  header { text-align: center; padding: 8px 0 16px; }
+  header .kicker {
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--pine); font-weight: 600;
+  }
+  header h1 {
+    font-family: Fraunces, Georgia, serif; font-weight: 700;
+    font-size: 40px; line-height: 1.05; color: var(--red); margin-top: 6px;
+  }
+
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 4 / 5;
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(43, 29, 23, .18);
+    background: #e9dfcc;
+  }
+  .stage img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; transition: opacity 1.2s ease;
+  }
+  .stage img.on { opacity: 1; }
+
+  .player {
+    display: flex; align-items: center; gap: 14px;
+    margin: 18px 0 8px;
+  }
+  .play {
+    flex: none; width: 64px; height: 64px; border-radius: 50%;
+    border: none; background: var(--red); color: var(--cream);
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(158, 42, 34, .35);
+  }
+  .play svg { width: 26px; height: 26px; }
+  .meta { flex: 1; min-width: 0; }
+  .meta .title { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 20px; }
+  .meta .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .bar {
+    margin-top: 10px; height: 6px; border-radius: 3px;
+    background: rgba(31, 77, 58, .18); cursor: pointer; position: relative;
+  }
+  .bar span {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+    border-radius: 3px; background: var(--pine);
+  }
+  .times { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+  .lyrics { margin-top: 26px; }
+  .lyrics h2 {
+    font-family: Fraunces, Georgia, serif; font-size: 14px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--pine); margin-bottom: 12px;
+  }
+  .sec {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); margin: 18px 0 6px;
+  }
+  .line {
+    font-family: Fraunces, Georgia, serif; font-weight: 500;
+    font-size: 20px; line-height: 1.35; padding: 5px 0;
+    color: rgba(43, 29, 23, .38); cursor: pointer;
+    transition: color .25s ease;
+  }
+  .line.past { color: rgba(43, 29, 23, .6); }
+  .line.now { color: var(--red); }
+
+  footer { text-align: center; margin-top: 40px; color: var(--muted); font-size: 13px; }
+  footer strong { color: var(--pine); font-family: Fraunces, Georgia, serif; font-size: 17px; display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Från din Secret Santa</div>
+    <h1>God jul, Amina!</h1>
+  </header>
+
+  <div class="stage" id="stage">
+    <img src="b0.jpg" alt="Tomten ligger utpumpad på gymgolvet medan en nisse rullar en massageboll under hans vad" class="on">
+    <img src="b1.jpg" alt="En handbollsmålvakt räddar snöbollar i ett julpyntat mål">
+    <img src="b2.jpg" alt="Ett tomt gym en snöig kväll med en julklapp på bänken">
+    <img src="b3.jpg" alt="En öppnad julklapp med en röd massageboll bredvid ett par träningsskor">
+  </div>
+
+  <div class="player">
+    <button class="play" id="play" aria-label="Spela låten">
+      <svg id="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="meta">
+      <div class="title">Tills hon stupar</div>
+      <div class="sub">En låt till dig</div>
+      <div class="bar" id="bar"><span id="fill"></span></div>
+      <div class="times"><span id="cur">0:00</span><span id="dur">1:49</span></div>
+    </div>
+  </div>
+
+  <audio id="audio" src="lat.m4a" preload="metadata"></audio>
+
+  <section class="lyrics" id="lyrics">
+    <h2>Texten</h2>
+  </section>
+
+  <footer>
+    <strong>God jul och vila lite, ok?</strong>
+    Rulla, inte kasta.
+  </footer>
+</div>
+
+<script>
+  // [startsekund, text] eller [null, sektionsrubrik]
+  const L = [
+    [null, "Intro"],
+    [4.2, "Amina! Amina!"],
+    [null, "Vers 1"],
+    [10.88, "Hon kommer in i klassen med en blick som säger ja"],
+    [13.6, "Ett set till, ett pass till, hon tar aldrig vilodag"],
+    [16.64, "Förr stod hon i målet, räddade skotten när de small"],
+    [19.56, "Nu kör hon tills hon stupar, hon har nerver av stål"],
+    [22.28, "Hon har orten i sin aura, sass i varje ord"],
+    [28.0, "När Amina drar ett skämt så skrattar alla vid vårt bord"],
+    [null, "Refräng"],
+    [34.52, "Amina, Amina, hon kör tills hon stupar"],
+    [37.76, "Benen säger nej men hon aldrig nånsin slutar"],
+    [40.48, "Så Secret Santa kommer med en liten rund present"],
+    [43.52, "Rulla bort det ömma, så är du redo igen"],
+    [null, "Vers 2"],
+    [48.44, "Vi pluggar om vila, om sömn och om ro"],
+    [51.38, "Amina bara nickar, sen kör hon ett pass till, jo"],
+    [54.22, "Hon säger vad hon tycker, rakt ut, utan krus"],
+    [57.16, "Och när hon skrattar lyser hela skolans hus"],
+    [null, "Refräng"],
+    [60.56, "Amina, Amina, hon kör tills hon stupar"],
+    [63.78, "Benen säger nej men hon aldrig nånsin slutar"],
+    [66.52, "Så Secret Santa kommer med en liten rund present"],
+    [69.56, "Rulla bort det ömma, så är du redo igen"],
+    [72.82, "Nej? Okej. Rulla då."],
+    [null, "Refräng"],
+    [80.76, "Amina, Amina, hon kör tills hon stupar"],
+    [83.98, "Benen säger nej men hon aldrig nånsin slutar"],
+    [86.74, "Så Secret Santa kommer med en liten rund present"],
+    [89.76, "Rulla bort det ömma, så är du redo igen"],
+    [null, "Outro"],
+    [93.78, "God jul, Amina!"]
+  ];
+  // bildbyten: [startsekund, bildindex]
+  const PICS = [[0, 0], [16.4, 1], [48.2, 2], [66.3, 3], [93.5, 0]];
+
+  const audio = document.getElementById('audio');
+  const box = document.getElementById('lyrics');
+  const imgs = [...document.querySelectorAll('#stage img')];
+  const lines = [];
+
+  for (const [t, text] of L) {
+    const el = document.createElement('div');
+    if (t === null) { el.className = 'sec'; el.textContent = text; }
+    else {
+      el.className = 'line'; el.textContent = text; el.dataset.t = t;
+      el.addEventListener('click', () => { audio.currentTime = t; audio.play(); });
+      lines.push(el);
+    }
+    box.appendChild(el);
+  }
+
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const icon = document.getElementById('icon');
+  const PLAY = '<path d="M8 5v14l11-7z"/>';
+  const PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+
+  document.getElementById('play').addEventListener('click', () => {
+    audio.paused ? audio.play() : audio.pause();
+  });
+  audio.addEventListener('play', () => icon.innerHTML = PAUSE);
+  audio.addEventListener('pause', () => icon.innerHTML = PLAY);
+  audio.addEventListener('loadedmetadata', () => {
+    document.getElementById('dur').textContent = fmt(audio.duration);
+  });
+  document.getElementById('bar').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration;
+  });
+
+  let current = -1, pic = 0;
+  function tick() {
+    const t = audio.currentTime;
+    document.getElementById('cur').textContent = fmt(t);
+    if (audio.duration) document.getElementById('fill').style.width = (t / audio.duration * 100) + '%';
+
+    let idx = -1;
+    for (let i = 0; i < lines.length; i++) if (t >= +lines[i].dataset.t - 0.15) idx = i;
+    if (idx !== current) {
+      lines.forEach((el, i) => {
+        el.classList.toggle('now', i === idx);
+        el.classList.toggle('past', i < idx);
+      });
+      if (idx >= 0 && !audio.paused) lines[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      current = idx;
+    }
+
+    let p = 0;
+    for (const [s, i] of PICS) if (t >= s) p = i;
+    if (p !== pic) { imgs[pic].classList.remove('on'); imgs[p].classList.add('on'); pic = p; }
+  }
+  audio.addEventListener('timeupdate', tick);
+  audio.addEventListener('seeked', tick);
+  audio.addEventListener('ended', () => { audio.currentTime = 0; });
+</script>
+</body>
+</html>
