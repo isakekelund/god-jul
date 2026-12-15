@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tänk som flocken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fbf1ee; --ink:#3a2420; --soft:#8b6a63; --accent:#b93562; --onaccent:#fff; --stage:#bcd7e6; --track:rgba(185,53,98,.2); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: Inter, system-ui, sans-serif; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 18px 60px; }
+  header { text-align: center; padding: 8px 0 12px; }
+  .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 38px; line-height: 1.05; color: var(--accent); margin-top: 6px; }
+  .top { position: sticky; top: 0; z-index: 5; background: var(--bg); margin: 0 -18px; padding: 10px 18px 8px; box-shadow: 0 12px 14px -10px rgba(0,0,0,.25); }
+  .stage { position: relative; width: 100%; height: min(44vh, 400px); border-radius: 18px; overflow: hidden; background: var(--stage); }
+  .player { display: flex; align-items: center; gap: 14px; margin: 14px 0 4px; }
+  .play { flex: none; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--accent); color: var(--onaccent); display: grid; place-items: center; cursor: pointer; }
+  .play svg { width: 26px; height: 26px; }
+  .meta { flex: 1; min-width: 0; }
+  .title { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 20px; }
+  .bar { margin-top: 10px; height: 6px; border-radius: 3px; background: var(--track); cursor: pointer; position: relative; }
+  .bar::before { content: ""; position: absolute; inset: -10px 0; }
+  .bar span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: var(--accent); }
+  .times { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .lyrics { margin-top: 18px; padding-bottom: 25vh; }
+  .sec { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 18px 0 6px; }
+  .line { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.35; padding: 5px 0; color: var(--ink); opacity: .55; cursor: pointer; transition: opacity .25s, color .25s; }
+  .line.past { opacity: .75; }
+  .line.now { opacity: 1; color: var(--accent); }
+  footer { text-align: center; color: var(--ink); font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 18px; }
+
+  .sno { position: absolute; left: -10%; right: -10%; bottom: -30%; height: 75%; border-radius: 50% 50% 0 0; background: #e6f1f6; }
+  .flock { position: absolute; inset: 12px 10px 16px; display: grid; grid-template: repeat(2, 1fr) / repeat(3, 1fr); gap: 4px; }
+  .ko { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; transition: transform .35s, opacity .35s; opacity: .8; --hud: #fffdf8; --flack: #4a332d; }
+  .ko svg { flex: 0 1 auto; min-height: 0; width: 100%; max-height: calc(100% - 26px); }
+  .ko svg * { transition: fill .35s; }
+  .ko b { font-size: 12px; background: #3a2420; color: #fff; border-radius: 9px; padding: 2px 9px; }
+  .ko.on { opacity: 1; transform: scale(1.1); }
+  .ko.on b { background: #b93562; }
+  .ko.rosa { opacity: 1; transform: scale(1.14); --hud: #f7a1bd; --flack: #e0648f; }
+  .ensam .ko:not(.rosa) { opacity: .4; }
+  .mu { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0; transition: transform .25s, opacity .25s; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 56px; color: #fff; background: #b93562; padding: 4px 28px 10px; border-radius: 40px; }
+  .mu.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="kicker">Till hela gänget</div><h1>God jul, flocken!</h1></header>
+  <div class="top" id="top">
+    <div class="stage" id="stage" aria-hidden="true"></div>
+    <div class="player">
+      <button class="play" id="play" aria-label="Spela låten"><svg id="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="meta">
+        <div class="title">Tänk som flocken</div>
+        <div class="bar" id="bar"><span id="fill"></span></div>
+        <div class="times"><span id="cur">0:00</span><span id="dur">2:54</span></div>
+      </div>
+    </div>
+  </div>
+  <audio id="audio" src="lat.m4a" preload="metadata"></audio>
+  <section class="lyrics" id="lyrics"></section>
+  <footer>God jul! Mu!</footer>
+</div>
+<script>
+  const L = [[null, "Vers 1"], [8.4, "Julafton, hela gänget sitter runt samma bord", {"alla": 1}], [13.0, "Nonno har pratat sen hon kom, hon har aldrig slut på ord", {"k": ["Nonno"]}], [18.5, "Lasse, han som äger hamnen nere i Älvenäs", {"k": ["Lasse"]}], [23.4, "Lutar sig tillbaka, han har sett det här förut, han vet", {"k": ["Lasse"]}], [null, "Brygga"], [28.9, "En fråga läses upp, alla skriver på sin lapp"], [34.2, "Sen vänder vi dem samtidigt – och nån står där helt platt", {"k": ["Isak"]}], [null, "Refräng"], [40.4, "Tänk som flocken, svara som de andra", {"alla": 1}], [45.4, "Det är inte den smarta som vinner i kväll", {"alla": 1}], [51.0, "Tänk som flocken, ingen får vandra", {"alla": 1}], [56.6, "För står du ensam får du kon – och den får du ha själv", {"rosa": "Isak"}], [60.8, "Mu!", {"mu": 1}], [null, "Vers 2"], [62.4, "Marie är rolig, generös och smart som få", {"k": ["Marie"]}], [66.9, "Men smart hjälper inte här, det är flocken du ska förstå", {"k": ["Marie"]}], [72.24, "Anton och Alva tittar på varandra, vem skriver vad?", {"k": ["Anton", "Alva"]}], [77.4, "Isak sitter där och gissar, och har aldrig varit så glad", {"k": ["Isak"]}], [null, "Brygga"], [82.6, "En fråga läses upp, alla skriver på sin lapp"], [88.0, "Sen vänder vi dem samtidigt – och nån står där helt platt", {"k": ["Anton"]}], [null, "Refräng"], [93.88, "Tänk som flocken, svara som de andra", {"alla": 1}], [98.9, "Det är inte den smarta som vinner i kväll", {"alla": 1}], [104.66, "Tänk som flocken, ingen får vandra", {"alla": 1}], [109.9, "För står du ensam får du kon – och den får du ha själv", {"rosa": "Anton"}], [114.3, "Mu!", {"mu": 1}], [null, "Stick"], [126.3, "Den rosa kon går runt, från hand till hand", {"rosa": "Lasse"}], [132.46, "Ingen vill ha den, men alla får den nån gång ibland", {"rosa": "Nonno"}], [null, "Refräng"], [137.16, "Tänk som flocken, svara som de andra", {"alla": 1}], [142.0, "Det är inte den smarta som vinner i kväll", {"alla": 1}], [147.64, "Tänk som flocken, ingen får vandra", {"alla": 1}], [152.8, "För står du ensam får du kon – och den får du ha själv", {"rosa": "Alva"}], [null, "Slut"], [158.4, "God jul, hela flocken!", {"alla": 1}], [163.5, "Mu!", {"mu": 1}]];
+  const stage = document.getElementById('stage');
+
+  const NAMN = ['Lasse','Nonno','Anton','Marie','Alva','Isak'];
+  const KO = '<svg viewBox="0 0 120 100"><path d="M34 26Q22 20 26 6Q34 16 44 18zM86 26Q98 20 94 6Q86 16 76 18z" fill="#e5cfa6"/><ellipse cx="20" cy="38" rx="17" ry="9" transform="rotate(14 20 38)" fill="var(--flack)"/><ellipse cx="100" cy="38" rx="17" ry="9" transform="rotate(-14 100 38)" fill="var(--flack)"/><path d="M32 36Q34 14 60 14Q86 14 88 36L82 72Q60 92 38 72z" fill="var(--hud)"/><path d="M62 14Q86 15 88 36L85 52Q66 54 64 34z" fill="var(--flack)"/><ellipse cx="60" cy="75" rx="27" ry="18" fill="#f3b9b4"/><ellipse cx="50" cy="73" rx="4" ry="5" fill="#9c5a58"/><ellipse cx="70" cy="73" rx="4" ry="5" fill="#9c5a58"/><path d="M50 84Q60 90 70 84" fill="none" stroke="#9c5a58" stroke-width="2.5" stroke-linecap="round"/><circle cx="46" cy="42" r="7" fill="#fff"/><circle cx="74" cy="42" r="7" fill="#fff"/><circle cx="47" cy="43" r="4" fill="#2a1a16"/><circle cx="73" cy="43" r="4" fill="#2a1a16"/></svg>';
+  stage.innerHTML = '<div class="sno"></div><div class="flock">' + NAMN.map(n => '<div class="ko">' + KO + '<b>' + n + '</b></div>').join('') + '</div><div class="mu">Mu!</div>';
+  const kor = [...stage.querySelectorAll('.ko')], flock = stage.querySelector('.flock'), mu = stage.querySelector('.mu');
+  function scene(s) {
+    kor.forEach((el, i) => {
+      el.classList.toggle('on', !!s.alla || !!s.mu || (s.k || []).includes(NAMN[i]));
+      el.classList.toggle('rosa', s.rosa === NAMN[i]);
+    });
+    flock.classList.toggle('ensam', !!s.rosa);
+    mu.classList.toggle('on', !!s.mu);
+  }
+  const $ = id => document.getElementById(id);
+  const audio = $('audio'), lines = [], rows = [];
+  for (const [t, text, sc] of L) {
+    const el = document.createElement('div');
+    el.textContent = text;
+    if (t === null) el.className = 'sec';
+    else {
+      el.className = 'line';
+      el.onclick = () => { audio.currentTime = t; audio.play(); };
+      lines.push(el); rows.push([t, sc || {}]);
+    }
+    $('lyrics').appendChild(el);
+  }
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  $('play').onclick = () => audio.paused ? audio.play() : audio.pause();
+  const setIcon = p => {
+    $('icon').innerHTML = p ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+    $('play').setAttribute('aria-label', p ? 'Pausa låten' : 'Spela låten');
+  };
+  audio.onplay = () => setIcon(true);
+  audio.onpause = () => setIcon(false);
+  audio.onloadedmetadata = () => $('dur').textContent = fmt(audio.duration);
+  $('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration;
+  };
+  let current = -2;
+  function tick() {
+    const t = audio.currentTime;
+    $('cur').textContent = fmt(t);
+    if (audio.duration) $('fill').style.width = t / audio.duration * 100 + '%';
+    let idx = -1;
+    rows.forEach((r, i) => { if (t >= r[0] - 0.15) idx = i; });
+    if (idx === current) return;
+    current = idx;
+    lines.forEach((el, i) => { el.classList.toggle('now', i === idx); el.classList.toggle('past', i < idx); });
+    scene(idx < 0 ? {} : rows[idx][1], t);
+    if (idx >= 0 && !audio.paused) {
+      const h = $('top').offsetHeight;
+      const y = lines[idx].getBoundingClientRect().top + scrollY - h - (innerHeight - h) * 0.3;
+      scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+  }
+  audio.ontimeupdate = tick;
+  audio.onseeked = tick;
+  audio.onended = () => { audio.currentTime = 0; };
+  tick();
+</script>
+</body>
+</html>
