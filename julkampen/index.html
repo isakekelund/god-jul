@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Julkampen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#16352b; --deep:#102820; --ink:#f6efe2; --soft:#a9c2b3; --accent:#f0b35a; --red:#c8493c; --sage:#8fc3a5; --line:rgba(246,239,226,.18); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); min-height: 100%; }
+  body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+  h1, h2, .serif { font-family: Fraunces, Georgia, serif; font-weight: 700; }
+  .kick { font-size: .62em; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
+  .a { background: #c8493c; color: #fff7ea; } .b { background: #f0b35a; color: #16352b; }
+  .c { background: #8fc3a5; color: #16352b; } .d { background: #f6efe2; color: #16352b; }
+  .knapp { background: var(--accent); color: #16352b; font-weight: 700; border-radius: 99px; padding: .7em 1.6em; }
+  .knapp[disabled] { opacity: .4; cursor: default; }
+  .lank { background: none; color: var(--soft); text-decoration: underline; padding: .4em .6em; }
+  .mjuk { color: var(--soft); }
+
+  /* TV-skärmen */
+  .tv { font-size: min(1.55vw, 2.75vh); height: 100vh; display: flex; flex-direction: column; padding: 2em 3em 1.4em; overflow: hidden; }
+  .tv .topp { display: flex; justify-content: space-between; align-items: baseline; gap: 2em; min-height: 1.2em; }
+  .tv .topp .kick { font-size: .8em; }
+  .tv .mitt { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+  .tv .fot { display: flex; justify-content: space-between; align-items: center; gap: 1em; color: var(--soft); font-size: .7em; }
+  .tv .fot .knapp { font-size: 1.5em; }
+  .tv .fot .h { display: flex; align-items: center; gap: .6em; }
+  .prick { display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--sage); margin-right: .5em; }
+  .prick.av { background: var(--red); }
+  .lobby { display: grid; grid-template-columns: 1.15fr auto 1fr; gap: 3em; align-items: center; }
+  .lobby h1 { font-size: 4.6em; line-height: 1; color: var(--accent); margin: .1em 0 .35em; }
+  .steg { font-size: 1.3em; line-height: 1.6; }
+  .url { margin-top: 1.2em; color: var(--soft); font-size: .85em; line-height: 1.5; }
+  .url b { color: var(--ink); }
+  .qr { background: #f6efe2; border-radius: 1em; padding: .9em; width: 17em; }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .kod { text-align: center; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 2.2em; letter-spacing: .18em; margin-top: .3em; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .8em; }
+  .chip { background: var(--deep); border: 1px solid var(--line); border-radius: 99px; padding: .35em .9em; font-weight: 600; color: var(--ink); }
+  .chip.pa { background: var(--accent); color: #16352b; border-color: var(--accent); }
+  .tv input { font: inherit; padding: .5em .8em; border-radius: .6em; border: 2px solid var(--line); background: var(--deep); color: var(--ink); width: 11em; }
+  .rondnamn { font-size: 5em; line-height: 1; color: var(--accent); margin: .15em 0 .3em; }
+  .regel { font-size: 1.6em; line-height: 1.4; max-width: 24em; }
+  .q { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 2.35em; line-height: 1.15; max-width: 25em; }
+  .q.lang { font-size: 1.75em; max-width: 34em; }
+  .alts { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; margin-top: 1.3em; }
+  .alt { display: flex; align-items: center; gap: .8em; background: var(--deep); border-radius: .8em; padding: .65em .9em; font-size: 1.35em; font-weight: 600; border: .14em solid transparent; }
+  .alt .bk { flex: none; width: 1.9em; height: 1.9em; border-radius: .45em; display: grid; place-items: center; font-weight: 700; }
+  .alt .n { margin-left: auto; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .alt.ratt { border-color: var(--accent); } .alt.fel { opacity: .38; }
+  .not { margin-top: 1em; font-size: 1.15em; color: var(--soft); max-width: 40em; line-height: 1.4; }
+  .not b { color: var(--ink); }
+  .tidrad { display: flex; align-items: center; gap: 1em; margin-top: 1.3em; }
+  .bar { flex: 1; height: .5em; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s linear; }
+  .tid { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1.8em; min-width: 1.6em; text-align: right; font-variant-numeric: tabular-nums; }
+  .rader { margin-top: 1.1em; max-width: 40em; }
+  .rad { display: grid; grid-template-columns: 2em 9em 1fr 4.5em; align-items: center; gap: .8em; font-size: 1.25em; font-weight: 600; margin: .3em 0; }
+  .rad .pl { color: var(--soft); text-align: right; }
+  .rad .stapel { height: .9em; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .rad .stapel span { display: block; height: 100%; background: var(--sage); border-radius: 99px; }
+  .rad .v { text-align: right; font-variant-numeric: tabular-nums; }
+  .rad.bast { color: var(--accent); } .rad.bast .stapel span { background: var(--accent); }
+  .rader.tat .rad { font-size: 1em; margin: .22em 0; }
+  .final { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3em; align-items: center; }
+  .vinnare { font-size: 5.4em; line-height: 1; color: var(--accent); margin: .1em 0 .2em; overflow-wrap: anywhere; }
+  .rim { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 1.35em; line-height: 1.45; margin-top: .8em; }
+  .priser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin-top: 1.6em; }
+  .pris { background: var(--deep); border-radius: .8em; padding: .8em 1em; }
+  .pris b { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.5em; color: var(--accent); margin: .1em 0; }
+  .pris span { font-size: .8em; color: var(--soft); }
+
+  /* Mobilen */
+  .mob { min-height: 100vh; min-height: 100dvh; max-width: 520px; margin: 0 auto; padding: 16px 18px 28px; display: flex; flex-direction: column; font-size: 17px; }
+  .mob .huvud { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--soft); font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .mob .kropp { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 20px 0; }
+  .mob .kick { font-size: 12px; }
+  .mob h1 { font-size: 46px; color: var(--accent); line-height: 1.05; }
+  .mob h2 { font-size: 28px; line-height: 1.15; }
+  .mob p { line-height: 1.45; }
+  .mob input { font: inherit; font-size: 20px; width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--deep); color: var(--ink); }
+  .mob input:focus { outline: none; border-color: var(--accent); }
+  .mob .knapp { width: 100%; font-size: 20px; padding: 16px; }
+  .mob .fel { color: var(--accent); font-weight: 600; min-height: 1.4em; }
+  .mob .fq { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; }
+  .val { display: grid; gap: 10px; }
+  .val button { display: flex; align-items: center; gap: 12px; text-align: left; border-radius: 16px; padding: 14px 16px; font-size: 19px; font-weight: 700; min-height: 64px; }
+  .val .bk { flex: none; width: 34px; height: 34px; border-radius: 9px; background: rgba(0,0,0,.16); display: grid; place-items: center; }
+  .val.vem { grid-template-columns: 1fr 1fr; }
+  .val.vem button { background: var(--deep); border: 2px solid var(--line); justify-content: center; text-align: center; color: var(--ink); }
+  .stor { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 68px; color: var(--accent); line-height: 1; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="fragor-isak.js"></script>
+<script>
+(function () {
+'use strict';
+
+// Julkampen. En sida, två lägen:
+//   .../julkampen/?tv      TV-skärmen (spelledaren)
+//   .../julkampen/?r=KOD   mobilen (spelarna)
+// Mobilerna pratar med TV:n via öppna meddelandetjänster (MQTT). Alla ansluter till
+// alla samtidigt, så det räcker att en av dem fungerar. Innehållet förvrängs med rumskoden,
+// så att namn och frågor inte står i klartext hos tjänsterna (det är ingen riktig kryptering).
+
+var D = window.JULKAMPEN;
+var P = new URLSearchParams(location.search);
+var app = document.getElementById('app');
+var TJANSTER = [
+  { url: 'wss://broker.emqx.io:8084/mqtt' },
+  { url: 'wss://public.cloud.shiftr.io', username: 'public', password: 'public' },
+  { url: 'wss://broker.hivemq.com:8884/mqtt' },
+  { url: 'wss://test.mosquitto.org:8081/mqtt' }
+];
+var BOKST = 'ABCD', KLASS = ['a', 'b', 'c', 'd'];
+var ID_ABC = 'abcdefghjkmnpqrstuvwxyz23456789', KOD_ABC = 'ABCDEFGHJKLMNPRSTUVXYZ';
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function slump(n, abc) { var u = crypto.getRandomValues(new Uint8Array(n)), s = ''; for (var i = 0; i < n; i++) s += abc[u[i] % abc.length]; return s; }
+function blanda(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function rensaKod(s) { return String(s).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); }
+
+var villVaken = false;
+function hallVaken() { villVaken = true; try { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').catch(function () {}); } catch (e) {} }
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && villVaken) hallVaken(); });
+
+function natet(kod, lyssna, vidMeddelande, vidStatus) {
+  var bas = 'julkampen26/' + kod + '/', sett = {}, klienter = [];
+  function uppe() { return klienter.filter(function (c) { return c.connected; }).length; }
+  if (typeof mqtt === 'undefined') { setTimeout(function () { vidStatus(0); }, 0); return { skicka: function () {}, uppe: function () { return 0; } }; }
+  var nyc = new TextEncoder().encode('jul26:' + kod + ':tomtegrot');
+  function vrid(b) { for (var i = 0; i < b.length; i++) b[i] ^= nyc[i % nyc.length] ^ (i * 31 & 255); return b; }
+  function packa(o) { var b = vrid(new TextEncoder().encode(JSON.stringify(o))), t = ''; for (var i = 0; i < b.length; i++) t += String.fromCharCode(b[i]); return btoa(t); }
+  function packaUpp(t) { var r = atob(t), b = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) b[i] = r.charCodeAt(i); return JSON.parse(new TextDecoder().decode(vrid(b))); }
+  TJANSTER.forEach(function (tj) {
+    var c = mqtt.connect(tj.url, { clientId: 'jk_' + slump(12, ID_ABC), keepalive: 20, reconnectPeriod: 4000, connectTimeout: 8000, clean: true, username: tj.username, password: tj.password });
+    c.on('connect', function () { c.subscribe(bas + lyssna); vidStatus(uppe()); });
+    c.on('close', function () { vidStatus(uppe()); });
+    c.on('error', function () {});
+    c.on('message', function (amne, data) {
+      var m; try { m = packaUpp(data.toString()); } catch (e) { return; }
+      if (!m || !m._ || sett[m._]) return;
+      sett[m._] = 1; vidMeddelande(m);
+    });
+    klienter.push(c);
+  });
+  return {
+    skicka: function (kanal, m) { m._ = slump(8, ID_ABC); sett[m._] = 1; var s = packa(m); klienter.forEach(function (c) { if (c.connected) c.publish(bas + kanal, s); }); },
+    uppe: uppe
+  };
+}
+
+if (P.has('tv')) tv(); else mobil();
+
+// ───────────────────────── TV-skärmen ─────────────────────────
+function tv() {
+  var NYCKEL = 'jk-tv', G = null, net = null, uppe = 0, pubT = null;
+  try { G = JSON.parse(localStorage.getItem(NYCKEL)); } catch (e) {}
+  if (!G || G.v !== 1 || !G.kod) { G = nyttSpel(); spara(); }
+
+  function blandaFraga(f) {
+    var ix = blanda(f.alt.map(function (_, i) { return i; }));
+    return { q: f.q, alt: ix.map(function (i) { return f.alt[i]; }), ratt: ix.indexOf(0), not: f.not || '' };
+  }
+  function nyttSpel() {
+    return { v: 1, kod: slump(4, KOD_ABC), fas: 'lobby', ri: 0, qi: 0, sp: {}, ord: [], svar: {}, start: 0, slut: 0, facit: null, solo: false, alt: [],
+      fr: D.ronder.map(function (r) { return r.fragor.map(function (f) { return r.typ === 'vem' ? { q: f.q } : blandaFraga(f); }); }) };
+  }
+  function spara() { try { localStorage.setItem(NYCKEL, JSON.stringify(G)); } catch (e) {} }
+  function rond() { return D.ronder[G.ri]; }
+  function fraga() { return G.fr[G.ri][G.qi]; }
+  function nyckel() { return G.kod + ':' + G.ri + '-' + G.qi; }
+  function lista() { return G.ord.map(function (id) { var p = G.sp[id]; return { id: id, n: p.n, p: p.p, r: p.r, ms: p.ms, fl: p.fl, ut: p.ut }; }).sort(function (a, b) { return b.p - a.p; }); }
+  function nySpelare(id, namn) { G.sp[id] = { n: namn, p: 0, r: 0, ms: 0, fl: 0, ut: 0 }; G.ord.push(id); }
+
+  function bild() {
+    var s = { t: 's', fas: G.fas, nr: D.ronder.length, sp: G.ord.map(function (id) { return [id, G.sp[id].n, G.sp[id].p]; }) };
+    if (G.fas !== 'lobby' && G.fas !== 'final') { var r = rond(); s.r = { nr: G.ri + 1, namn: r.namn, typ: r.typ, regel: r.regel }; }
+    if (G.fas === 'fraga' || G.fas === 'svar') {
+      var q = fraga();
+      s.q = { k: nyckel(), nr: G.qi + 1, av: G.fr[G.ri].length, text: q.q, kvar: Math.max(0, G.slut - Date.now()), sv: Object.keys(G.svar),
+        alt: rond().typ === 'vem' ? G.alt.map(function (id) { return G.sp[id] ? G.sp[id].n : '?'; }) : q.alt };
+    }
+    if (G.fas === 'svar') s.f = G.facit;
+    return s;
+  }
+  function pub() { if (pubT) return; pubT = setTimeout(function () { pubT = null; if (net && !G.solo) net.skicka('s', bild()); }, 60); }
+  function andrat() { spara(); rita(); pub(); }
+
+  function vidMeddelande(m) {
+    if (G.solo) return;
+    if (m.t === 'h') return pub();
+    if (m.t === 'j') {
+      var namn = String(m.n || '').trim().slice(0, 14);
+      if (!m.id || !namn) return;
+      if (!G.sp[m.id]) { if (G.ord.length >= 30) return; nySpelare(String(m.id).slice(0, 16), namn); }
+      else if (G.sp[m.id].n === namn) return pub();
+      else G.sp[m.id].n = namn;
+      return andrat();
+    }
+    if (m.t === 'a') {
+      if (G.fas !== 'fraga' || m.k !== nyckel() || !G.sp[m.id] || G.svar[m.id]) return pub();
+      G.svar[m.id] = { c: m.c | 0, t: Date.now() };
+      spara(); pub(); tick();
+      var k = nyckel();
+      if (Object.keys(G.svar).length >= G.ord.length) setTimeout(function () { if (G.fas === 'fraga' && nyckel() === k) avsluta(); }, 800);
+    }
+  }
+
+  function startaFraga() {
+    var r = rond();
+    G.svar = {}; G.facit = null; G.alt = r.typ === 'vem' ? G.ord.slice() : [];
+    G.start = Date.now(); G.slut = G.start + r.tid * 1000; G.fas = 'fraga';
+    andrat();
+  }
+  function avsluta() {
+    if (G.fas !== 'fraga') return;
+    var r = rond(), q = fraga(), n = r.typ === 'vem' ? G.alt.length : q.alt.length;
+    var antal = [], delta = {}, ratt, id, s, i;
+    for (i = 0; i < n; i++) antal.push(0);
+    for (id in G.svar) { s = G.svar[id]; if (s.c >= 0 && s.c < n) antal[s.c]++; }
+    if (r.typ === 'vem') {
+      var max = Math.max.apply(null, [0].concat(antal)), roster = Object.keys(G.svar).length;
+      ratt = [];
+      if (max >= 2 || (max === 1 && roster === 1)) antal.forEach(function (a, ix) { if (a === max) ratt.push(ix); });
+      antal.forEach(function (a, ix) { var p = G.sp[G.alt[ix]]; if (p) p.ut += a; });
+      for (id in G.svar) if (ratt.indexOf(G.svar[id].c) >= 0) { delta[id] = r.bas; G.sp[id].fl++; }
+    } else {
+      ratt = [q.ratt];
+      for (id in G.svar) {
+        s = G.svar[id];
+        if (s.c !== q.ratt) continue;
+        var andel = Math.min(1, Math.max(0, (s.t - G.start) / (r.tid * 1000)));
+        delta[id] = r.bas + Math.round((r.bonus || 0) * (1 - andel) / 10) * 10;
+        G.sp[id].r++; G.sp[id].ms += s.t - G.start;
+      }
+    }
+    for (id in delta) G.sp[id].p += delta[id];
+    G.facit = { ratt: ratt, antal: antal, delta: delta };
+    G.fas = 'svar';
+    andrat();
+  }
+  function nasta() {
+    if (G.fas === 'lobby') { if (!G.ord.length) return; G.ri = 0; G.fas = 'rond'; }
+    else if (G.fas === 'rond') { G.qi = 0; return startaFraga(); }
+    else if (G.fas === 'fraga') return avsluta();
+    else if (G.fas === 'svar') { if (G.qi + 1 < G.fr[G.ri].length) { G.qi++; return startaFraga(); } G.fas = 'stallning'; }
+    else if (G.fas === 'stallning') { if (G.ri + 1 < D.ronder.length) { G.ri++; G.fas = 'rond'; } else G.fas = 'final'; }
+    else return;
+    andrat();
+  }
+
+  // ── Vyer ──
+  function adress() { return (location.host + location.pathname).replace(/\/(index\.html)?$/, ''); }
+  function qrSvg() {
+    try { var q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + '?r=' + G.kod); q.make(); return q.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); }
+    catch (e) { return ''; }
+  }
+  function vyLobby() {
+    var chips = G.ord.map(function (id) { return '<button class="chip" data-act="bort" data-id="' + esc(id) + '" title="Klicka för att ta bort">' + esc(G.sp[id].n) + '</button>'; }).join('');
+    var hoger = '<div><p class="kick">Med i spelet (' + G.ord.length + ')</p><div class="chips">' + (chips || '<span class="mjuk">Ingen än.</span>') + '</div></div>';
+    if (G.solo) {
+      return '<div class="lobby" style="grid-template-columns:1.15fr 1fr"><div><p class="kick">' + esc(D.undertitel) + '</p><h1>' + esc(D.titel) + '</h1>' +
+        '<p class="steg">Utan mobiler: skriv in alla som är med.<br>Svara högt, och klicka i vilka som hade rätt.</p>' +
+        '<p style="margin-top:1.2em"><input id="nyttnamn" maxlength="14" placeholder="Namn"> <button class="knapp" data-act="lagg">Lägg till</button></p></div>' + hoger + '</div>';
+    }
+    return '<div class="lobby"><div><p class="kick">' + esc(D.undertitel) + '</p><h1>' + esc(D.titel) + '</h1>' +
+      '<p class="steg">1. Skanna koden med kameran<br>2. Skriv ditt namn<br>3. Titta upp på skärmen</p>' +
+      '<p class="url">Går det inte att skanna? Gå till<br><b>' + esc(adress()) + '</b><br>och skriv koden <b>' + G.kod + '</b></p></div>' +
+      '<div><div class="qr">' + qrSvg() + '</div><div class="kod">' + G.kod + '</div></div>' + hoger + '</div>';
+  }
+  function vyRond() {
+    var r = rond();
+    return '<p class="kick" style="font-size:1em">Rond ' + (G.ri + 1) + ' av ' + D.ronder.length + '</p><h1 class="rondnamn">' + esc(r.namn) + '</h1><p class="regel">' + esc(r.regel) + '</p>' +
+      '<p class="regel mjuk" style="margin-top:.6em;font-size:1.1em">' + G.fr[G.ri].length + ' frågor · ' + r.tid + ' sekunder per fråga</p>';
+  }
+  function qHtml(q) { return '<p class="q' + (q.q.length > 110 ? ' lang' : '') + '">' + esc(q.q) + '</p>'; }
+  function vyFraga() {
+    var r = rond(), q = fraga(), h = qHtml(q);
+    if (r.typ === 'vem') h += '<div class="chips" style="font-size:1.3em;margin-top:1.2em">' + G.alt.map(function (id) { return '<span class="chip">' + esc(G.sp[id].n) + '</span>'; }).join('') + '</div>';
+    else h += '<div class="alts">' + q.alt.map(function (a, i) { return '<div class="alt"><span class="bk ' + KLASS[i] + '">' + BOKST[i] + '</span>' + esc(a) + '</div>'; }).join('') + '</div>';
+    return h + '<div class="tidrad"><div class="bar"><span id="bar" style="width:100%"></span></div><div class="tid" id="tid"></div></div>' +
+      (G.solo ? '' : '<p class="mjuk" style="margin-top:.5em" id="svarat"></p>');
+  }
+  function soloChips() {
+    return '<p class="kick" style="margin-top:1.4em;font-size:.8em">Klicka på dem som hade rätt</p><div class="chips">' + G.ord.map(function (id) {
+      return '<button class="chip' + (G.facit.delta[id] ? ' pa' : '') + '" data-act="ratt" data-id="' + esc(id) + '">' + esc(G.sp[id].n) + '</button>'; }).join('') + '</div>';
+  }
+  function vySvar() {
+    var r = rond(), q = fraga(), f = G.facit, h = qHtml(q);
+    if (r.typ === 'vem') {
+      if (G.solo) return h + '<p class="not">Peka på den ni tycker, på tre. Ett, två, tre!</p>';
+      var rader = G.alt.map(function (id, i) { return { n: G.sp[id] ? G.sp[id].n : '?', a: f.antal[i], b: f.ratt.indexOf(i) >= 0 }; }).sort(function (x, y) { return y.a - x.a; });
+      var max = Math.max(1, rader.length ? rader[0].a : 1);
+      var vinn = rader.filter(function (x) { return x.b; }).map(function (x) { return x.n; });
+      h += '<p class="not"><b>' + (vinn.length ? 'Flest röster: ' + esc(vinn.join(' och ')) : 'Ingen flock den här gången. Alla tyckte olika.') + '</b></p>';
+      h += '<div class="rader' + (rader.length > 7 ? ' tat' : '') + '">' + rader.map(function (x) {
+        return '<div class="rad' + (x.b ? ' bast' : '') + '"><span></span><span>' + esc(x.n) + '</span><span class="stapel"><span style="width:' + (100 * x.a / max) + '%"></span></span><span class="v">' + x.a + '</span></div>'; }).join('') + '</div>';
+      return h;
+    }
+    h += '<div class="alts">' + q.alt.map(function (a, i) {
+      return '<div class="alt ' + (i === q.ratt ? 'ratt' : 'fel') + '"><span class="bk ' + KLASS[i] + '">' + BOKST[i] + '</span>' + esc(a) + (G.solo ? '' : '<span class="n">' + f.antal[i] + '</span>') + '</div>'; }).join('') + '</div>';
+    if (G.solo) return h + (q.not ? '<p class="not">' + esc(q.not) + '</p>' : '') + soloChips();
+    var ratta = G.ord.filter(function (id) { return f.delta[id]; }).map(function (id) { return G.sp[id].n; });
+    h += '<p class="not">' + (q.not ? esc(q.not) + '<br>' : '') + '<b>' + (ratta.length ? 'Rätt svar: ' + esc(ratta.join(', ')) : 'Ingen hade rätt.') + '</b></p>';
+    return h;
+  }
+  function stallningRader(L, fran) {
+    var max = Math.max(1, L.length ? L[0].p : 1);
+    return '<div class="rader' + (L.length - fran > 7 ? ' tat' : '') + '">' + L.slice(fran).map(function (p, i) {
+      return '<div class="rad' + (i + fran === 0 ? ' bast' : '') + '"><span class="pl">' + (i + fran + 1) + '</span><span>' + esc(p.n) + '</span><span class="stapel"><span style="width:' + (100 * p.p / max) + '%"></span></span><span class="v">' + p.p + '</span></div>'; }).join('') + '</div>';
+  }
+  function vyStallning() {
+    return '<p class="kick" style="font-size:1em">Efter rond ' + (G.ri + 1) + '</p><h1 style="font-size:3.4em;color:var(--accent);line-height:1.1">Ställningen</h1>' + stallningRader(lista(), 0);
+  }
+  function priser() {
+    var L = lista(), ut = [];
+    var s = L.filter(function (p) { return p.r >= 3; }).sort(function (a, b) { return a.ms / a.r - b.ms / b.r; })[0];
+    if (s) ut.push(['Snabbast på knappen', s.n, (s.ms / s.r / 1000).toFixed(1).replace('.', ',') + ' sekunder per rätt svar']);
+    var f = L.filter(function (p) { return p.fl > 0; }).sort(function (a, b) { return b.fl - a.fl; })[0];
+    if (f) ut.push(['Flockdjuret', f.n, 'Röstade som flocken ' + f.fl + (f.fl === 1 ? ' gång' : ' gånger')]);
+    var u = L.filter(function (p) { return p.ut > 0; }).sort(function (a, b) { return b.ut - a.ut; })[0];
+    if (u) ut.push(['Mest utpekad', u.n, u.ut + (u.ut === 1 ? ' röst' : ' röster') + ' i Vem av oss?']);
+    return ut;
+  }
+  function vyFinal() {
+    var L = lista(), v = L[0] || { n: '–', p: 0 }, pr = priser();
+    return '<div class="final"><div><p class="kick" style="font-size:1em">Julkampens mästare 2026</p><h1 class="vinnare">' + esc(v.n) + '</h1>' +
+      '<p style="font-size:1.4em;font-weight:600">' + v.p + ' poäng</p>' +
+      '<p class="rim">Frågorna haglade, du stod pall,<br>bäst i släkten i alla fall.<br>Titeln är din i ett helt år,<br>sen får vi se hur det går.</p></div>' +
+      '<div>' + stallningRader(L, 1) + '</div></div>' +
+      (pr.length ? '<div class="priser">' + pr.map(function (p) { return '<div class="pris"><span class="kick" style="font-size:.7em">' + esc(p[0]) + '</span><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></div>'; }).join('') + '</div>' : '');
+  }
+
+  function rita() {
+    var topV = '', topH = '', mitt, knapp = '';
+    if (G.fas !== 'lobby' && G.fas !== 'final') topV = 'Rond ' + (G.ri + 1) + ' av ' + D.ronder.length + ' · ' + esc(rond().namn);
+    if (G.fas === 'fraga' || G.fas === 'svar') topH = 'Fråga ' + (G.qi + 1) + ' av ' + G.fr[G.ri].length;
+    if (G.fas === 'lobby') { mitt = vyLobby(); knapp = 'Starta spelet'; }
+    else if (G.fas === 'rond') { mitt = vyRond(); knapp = 'Första frågan'; }
+    else if (G.fas === 'fraga') { mitt = vyFraga(); knapp = 'Visa svaret'; }
+    else if (G.fas === 'svar') { mitt = vySvar(); knapp = G.qi + 1 < G.fr[G.ri].length ? 'Nästa fråga' : 'Visa ställningen'; }
+    else if (G.fas === 'stallning') { mitt = vyStallning(); knapp = G.ri + 1 < D.ronder.length ? 'Nästa rond' : 'Visa vinnaren'; }
+    else { mitt = vyFinal(); }
+    app.innerHTML = '<div class="tv"><div class="topp"><span class="kick">' + topV + '</span><span class="kick">' + topH + '</span></div>' +
+      '<div class="mitt">' + mitt + '</div>' +
+      '<div class="fot"><span id="status"></span><span class="h">' +
+      (G.fas === 'lobby' ? '<button class="lank" data-act="solo">' + (G.solo ? 'Spela med mobiler' : 'Spela utan mobiler') + '</button>' : '') +
+      '<button class="lank" data-act="hel">Helskärm</button><button class="lank" data-act="nytt">Nytt spel</button>' +
+      (knapp ? '<button class="knapp" data-act="nasta"' + (G.fas === 'lobby' && !G.ord.length ? ' disabled' : '') + '>' + knapp + '</button>' : '') +
+      '</span></div></div>';
+    status(); tick();
+  }
+  function status() {
+    var el = document.getElementById('status'); if (!el) return;
+    if (G.solo) el.innerHTML = 'Spelas utan mobiler';
+    else if (uppe) el.innerHTML = '<span class="prick"></span>Uppkopplad (' + uppe + ' av ' + TJANSTER.length + ' vägar) · kod ' + G.kod;
+    else el.innerHTML = '<span class="prick av"></span>Ingen kontakt med mobilerna. Kolla nätet, eller spela utan mobiler.';
+  }
+  function tick() {
+    if (G.fas !== 'fraga') return;
+    var kvar = G.slut - Date.now(), tot = rond().tid * 1000;
+    var t = document.getElementById('tid'), b = document.getElementById('bar'), s = document.getElementById('svarat');
+    if (t) t.textContent = Math.max(0, Math.ceil(kvar / 1000));
+    if (b) b.style.width = Math.max(0, Math.min(100, 100 * kvar / tot)) + '%';
+    if (s) s.textContent = Object.keys(G.svar).length + ' av ' + G.ord.length + ' har svarat';
+    if (kvar <= 0) avsluta();
+  }
+
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
+    hallVaken();
+    if (act === 'nasta') nasta();
+    else if (act === 'hel') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+    else if (act === 'nytt') { if (G.fas === 'lobby' || confirm('Avsluta det här spelet och börja om från början?')) { G = nyttSpel(); spara(); location.reload(); } }
+    else if (act === 'solo') { G.solo = !G.solo; andrat(); }
+    else if (act === 'bort' && G.fas === 'lobby') { delete G.sp[id]; G.ord = G.ord.filter(function (x) { return x !== id; }); andrat(); }
+    else if (act === 'lagg') laggTill();
+    else if (act === 'ratt' && G.fas === 'svar' && G.sp[id]) {
+      var d = G.facit.delta;
+      if (d[id]) { G.sp[id].p -= d[id]; delete d[id]; } else { d[id] = rond().bas; G.sp[id].p += d[id]; }
+      andrat();
+    }
+  });
+  function laggTill() {
+    var el = document.getElementById('nyttnamn'), namn = el ? el.value.trim().slice(0, 14) : '';
+    if (!namn || G.ord.length >= 30) return;
+    nySpelare(slump(10, ID_ABC), namn); andrat();
+    var ny = document.getElementById('nyttnamn'); if (ny) ny.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    var iFalt = e.target && e.target.tagName === 'INPUT';
+    if (iFalt) { if (e.key === 'Enter') laggTill(); return; }
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); nasta(); }
+  });
+
+  net = natet(G.kod, 'c', vidMeddelande, function (n) { uppe = n; status(); if (n) pub(); });
+  setInterval(tick, 200);
+  setInterval(pub, 3000);
+  rita();
+}
+
+// ───────────────────────── Mobilen ─────────────────────────
+function mobil() {
+  var TEST = (P.get('test') || '').slice(0, 14);
+  var id = TEST ? 't' + TEST.toLowerCase().replace(/[^a-z0-9]/g, '') : localStorage.getItem('jk-id');
+  if (!id) { id = slump(10, ID_ABC); localStorage.setItem('jk-id', id); }
+  var namn = TEST || localStorage.getItem('jk-namn') || '';
+  var kodIUrl = rensaKod(P.get('r') || '').length === 4;
+  var kod = kodIUrl ? rensaKod(P.get('r')) : '';
+  var S = null, med = false, net = null, slutLokal = 0, senast = null, start = 0, fel = '', mina = {};
+  try { mina = JSON.parse(sessionStorage.getItem('jk-svar')) || {}; } catch (e) {}
+
+  function jag() { if (!S) return null; for (var i = 0; i < S.sp.length; i++) if (S.sp[i][0] === id) return S.sp[i]; return null; }
+  function plats() { var me = jag(); if (!me) return 0; return S.sp.filter(function (p) { return p[2] > me[2]; }).length + 1; }
+  function anslut() { start = Date.now(); net = natet(kod, 's', vidMeddelande, function (n) { if (n) kolla(); }); }
+  function kolla() {
+    if (!net || !med) return;
+    if (!S) return net.skicka('c', { t: 'h' });
+    if (!jag()) net.skicka('c', { t: 'j', id: id, n: namn });
+    if (S.fas === 'fraga' && S.q && mina[S.q.k] != null && S.q.sv.indexOf(id) < 0) net.skicka('c', { t: 'a', id: id, k: S.q.k, c: mina[S.q.k] });
+  }
+  function vidMeddelande(m) {
+    if (m.t !== 's') return;
+    S = m; if (S.q) slutLokal = Date.now() + S.q.kvar;
+    kolla(); rita();
+  }
+
+  function ram(huvud, kropp) { return '<div class="mob">' + (huvud ? '<div class="huvud">' + huvud + '</div>' : '') + '<div class="kropp">' + kropp + '</div></div>'; }
+  function vy() {
+    if (!med) {
+      return ram('', '<p class="kick">' + esc(D.undertitel) + '</p><h1>' + esc(D.titel) + '</h1>' +
+        '<p>Skriv ditt namn och tryck Gå med. Frågorna visas på TV:n, och du svarar här.</p>' +
+        (kodIUrl ? '' : '<input id="kod" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="Koden från TV:n" value="' + esc(kod) + '">') +
+        '<input id="namn" maxlength="14" autocomplete="off" placeholder="Ditt namn" value="' + esc(namn) + '">' +
+        '<button class="knapp" data-act="med">Gå med</button><p class="fel">' + esc(fel) + '</p>');
+    }
+    var me = jag();
+    if (!S || !me) {
+      if (!S && Date.now() - start > 9000) return ram('', '<h2>Hittar inget spel med koden ' + esc(kod) + '</h2><p class="mjuk">Kolla att koden stämmer med den på TV:n och att mobilen har nät.</p><button class="knapp" data-act="om">Försök igen</button>');
+      return ram('', '<h2>Ansluter…</h2><p class="mjuk">Det tar några sekunder.</p>');
+    }
+    var huvud = '<span>' + esc(me[1]) + '</span><span>' + me[2] + ' poäng</span>', k, q = S.q;
+    if (S.fas === 'lobby') return ram(huvud, '<p class="kick">Julkampen</p><h2>Du är med, ' + esc(me[1]) + '!</h2><p class="mjuk">Titta på TV:n. Spelet startar när alla är inne.</p>');
+    if (S.fas === 'rond') return ram(huvud, '<p class="kick">Rond ' + S.r.nr + ' av ' + S.nr + '</p><h2>' + esc(S.r.namn) + '</h2><p class="mjuk">' + esc(S.r.regel) + '</p>');
+    if (S.fas === 'fraga') {
+      k = mina[q.k];
+      if (k != null) return ram(huvud, '<p class="kick">Svar låst</p><h2>' + esc(q.alt[k] != null ? q.alt[k] : '') + '</h2><p class="mjuk">' + (q.sv.indexOf(id) < 0 ? 'Skickar…' : 'Vänta på de andra.') + '</p>');
+      var knappar = S.r.typ === 'vem'
+        ? '<div class="val vem">' + q.alt.map(function (a, i) { return '<button data-act="svar" data-c="' + i + '">' + esc(a) + '</button>'; }).join('') + '</div>'
+        : '<div class="val">' + q.alt.map(function (a, i) { return '<button class="' + KLASS[i] + '" data-act="svar" data-c="' + i + '"><span class="bk">' + BOKST[i] + '</span>' + esc(a) + '</button>'; }).join('') + '</div>';
+      return ram(huvud, '<p class="kick">Fråga ' + q.nr + ' av ' + q.av + ' · <span id="mtid"></span></p><p class="fq">' + esc(q.text) + '</p>' + knappar);
+    }
+    if (S.fas === 'svar') {
+      var d = S.f.delta[id], svarade = mina[q.k] != null, rader, ratta = S.f.ratt.map(function (i) { return q.alt[i]; });
+      if (S.r.typ === 'vem') {
+        if (d) rader = '<p class="kick">Du röstade som flocken</p><p class="stor">+' + d + '</p>';
+        else rader = '<h2>' + (svarade ? 'Flocken tyckte annat' : 'Du hann inte rösta') + '</h2>';
+        rader += '<p class="mjuk">' + (ratta.length ? 'Flest röster: ' + esc(ratta.join(' och ')) : 'Ingen flock den här gången.') + '</p>';
+      } else {
+        if (d) rader = '<p class="kick">Rätt!</p><p class="stor">+' + d + '</p>';
+        else rader = '<h2>' + (svarade ? 'Fel den här gången' : 'Du hann inte svara') + '</h2>';
+        rader += '<p class="mjuk">Rätt svar: ' + esc(ratta.join(', ')) + '</p>';
+      }
+      return ram(huvud, rader + '<p>Plats ' + plats() + ' av ' + S.sp.length + '</p>');
+    }
+    if (S.fas === 'stallning') return ram(huvud, '<p class="kick">Ställningen efter rond ' + S.r.nr + '</p><p class="stor">Plats ' + plats() + '</p><p>' + me[2] + ' poäng</p>');
+    return ram(huvud, '<p class="kick">Slutresultat</p><p class="stor">' + (plats() === 1 ? 'Du vann!' : 'Plats ' + plats()) + '</p><p>' + me[2] + ' poäng</p><p class="mjuk">God jul!</p>');
+  }
+  function rita() { var h = vy(); if (h === senast) return; senast = h; app.innerHTML = h; tid(); }
+  function tid() { var el = document.getElementById('mtid'); if (el) el.textContent = Math.max(0, Math.ceil((slutLokal - Date.now()) / 1000)) + ' s kvar'; }
+
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'med') gaMed();
+    else if (act === 'om') location.reload();
+    else if (act === 'svar' && S && S.fas === 'fraga') {
+      mina[S.q.k] = +b.getAttribute('data-c');
+      try { sessionStorage.setItem('jk-svar', JSON.stringify(mina)); } catch (err) {}
+      kolla(); rita();
+    }
+  });
+  app.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !med) gaMed(); });
+  function gaMed() {
+    var n = document.getElementById('namn'), k = document.getElementById('kod');
+    namn = n ? n.value.trim().slice(0, 14) : namn;
+    if (k) kod = rensaKod(k.value);
+    if (kod.length !== 4) { fel = 'Skriv koden med fyra bokstäver från TV:n.'; senast = null; return rita(); }
+    if (!namn) { fel = 'Skriv ditt namn först.'; senast = null; return rita(); }
+    fel = ''; localStorage.setItem('jk-namn', namn); localStorage.setItem('jk-rum', kod);
+    med = true; hallVaken(); anslut(); rita();
+  }
+
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') kolla(); });
+  setInterval(function () { kolla(); rita(); }, 2000);
+  setInterval(tid, 250);
+  if (kod && namn && (TEST || localStorage.getItem('jk-rum') === kod)) { med = true; anslut(); }
+  rita();
+}
+
+})();
+</script>
+</body>
+</html>
